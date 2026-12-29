@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Il mondo che ho visto a piedi</title>
+<meta name="description" content="Tutte le mie camminate, disegnate insieme su una mappa.">
+<meta property="og:title" content="Il mondo che ho visto a piedi">
+<meta property="og:description" content="Tutte le mie camminate, disegnate insieme su una mappa.">
+<meta property="og:image" content="https://okon3.github.io/escursioni/anteprima.jpg">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="stile.css">
+<!-- Tutto quello che serve per cominciare si chiede insieme, senza aspettare che un file nomini l'altro. -->
+<link rel="preload" as="font" type="font/woff2" href="caratteri/national-park.woff2" crossorigin>
+<link rel="modulepreload" href="codice/camera.js">
+<link rel="modulepreload" href="codice/dati.js">
+<link rel="modulepreload" href="codice/diario.js">
+<link rel="modulepreload" href="codice/gl.js">
+<link rel="modulepreload" href="codice/mondo.js">
+<link rel="modulepreload" href="codice/nomi.js">
+<link rel="modulepreload" href="codice/profilo.js">
+<link rel="modulepreload" href="codice/proiezione.js">
+<link rel="modulepreload" href="codice/terreno.js">
+<link rel="preload" as="fetch" href="dati/uscite.json" crossorigin>
+<link rel="preload" as="fetch" href="dati/tracce.gz" crossorigin>
+<link rel="preload" as="fetch" href="dati/luoghi.json" crossorigin>
+<link rel="preload" as="fetch" href="dati/mondo/indice.json" crossorigin>
+</head>
+<body>
+<canvas id="mappa" tabindex="0" aria-label="Mappa del terreno dove ho camminato. Si trascina, si ingrandisce con la rotella o con due dita; frecce, più e meno da tastiera."></canvas>
+<div id="nomi" aria-hidden="true"></div>
+<span id="punto" aria-hidden="true" hidden><b></b></span>
+
+<header id="testa">
+  <h1>Il mondo che <span>ho visto a piedi</span></h1>
+  <p id="conto"></p>
+  <aside id="scheda" aria-live="polite" hidden></aside>
+  <div id="consumo" role="img"><canvas width="600" height="64"></canvas></div>
+  <div id="stagioni" role="radiogroup" aria-label="Stagione"></div>
+  <button id="rivedi" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path/></svg><span></span></button>
+</header>
+
+<nav id="zone" aria-label="Zone"></nav>
+<div id="lente"><button type="button" aria-label="Avvicina"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button><button type="button" aria-label="Allontana"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button></div>
+<section id="lato" aria-label="Il diario"></section>
+<button id="fonti" type="button" aria-expanded="false" aria-controls="crediti">Fonti</button>
+<aside id="crediti" hidden></aside>
+<p id="avviso" role="status"><svg viewBox="0 0 120 44" aria-hidden="true"><path pathLength="1" d="M7 35c17 0 15-22 33-22s17 19 35 19S93 9 113 9"/><path pathLength="1" d="M7 35c17 0 15-22 33-22s17 19 35 19S93 9 113 9"/></svg>Carico la mappa…</p>
+<script type="module" src="codice/main.js"></script>
+</body>
+</html>
