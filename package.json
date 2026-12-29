@@ -1,0 +1,29 @@
+{
+  "name": "escursioni",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Tutte le mie camminate disegnate insieme su una mappa, dalle tracce Garmin.",
+  "author": "Luca Regazzi",
+  "license": "CC-BY-4.0",
+  "homepage": "https://okon3.github.io/escursioni/",
+  "repository": "github:okon3/escursioni",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "telefono": "node tools/serve.mjs --rete",
+    "scarica": "node tools/fetch-data.mjs",
+    "dati": "node tools/fetch-relief.mjs && node tools/build-data.mjs && node tools/fetch-world.mjs && node tools/build-world.mjs && node tools/build-borders.mjs && node tools/fetch-names.mjs && node tools/build-names.mjs",
+    "aggiorna": "npm run scarica && npm run dati",
+    "test": "node --test \"test/*.test.mjs\" \"private/*.test.mjs\"",
+    "prova": "node test/e2e.mjs",
+    "fluidita": "node test/fluidity.mjs",
+    "pubblica": "node tools/publish.mjs"
+  },
+  "devDependencies": {
+    "@garmin/fitsdk": "^21.223.0",
+    "sharp": "^0.35.6"
+  }
+}

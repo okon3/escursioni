@@ -1,0 +1,15 @@
+# Tracce originali, e quello che non si deve sapere
+raw/
+private/
+
+# Credenziali
+.env
+.env.*
+*.key
+*api-key*
+*token*.json
+
+node_modules/
+
+# Dati del sito: ognuno mette le sue tracce. Si rifanno con npm run dati.
+site/dati/
